@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Mandala Tour Mongolia — Tours, flights, hotels & taxi booking. Call +976-89211188"/>
+<title>Mandala Tour Mongolia</title>
+<!-- PWA manifest inline -->
+<link rel="manifest" href="#" id="manifest-link"/>
+<meta name="theme-color" content="#0F6E56"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Mandala Tour"/>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal:  #0F6E56;
+    --teal2: #1D9E75;
+    --teal3: #E1F5EE;
+    --teal4: #085041;
+    --teal5: #04342C;
+    --white: #ffffff;
+    --gray1: #f7f8f6;
+    --gray2: #e8ede9;
+    --gray3: #b0b8b2;
+    --text:  #1a2e1f;
+    --text2: #4a5e52;
+    --border: rgba(0,0,0,0.1);
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--gray1);
+    min-height: 100vh;
+  }
+
+  /* ===== LAYOUT ===== */
+  .page { max-width: 900px; margin: 0 auto; padding: 1rem; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--teal);
+    padding: 1.25rem 1.5rem 1.5rem;
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1rem;
+  }
+
+  /* ===== TOPBAR ===== */
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; flex-wrap: wrap; gap: 8px; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 36px; height: 36px; background: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .logo-text { font-size: 1rem; font-weight: 600; line-height: 1.2; }
+  .logo-sub { font-size: 10px; opacity: .7; display: block; font-weight: 400; }
+  .topright { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .lang-sw { display: flex; gap: 3px; }
+  .lb { padding: 4px 9px; border-radius: 14px; border: 1px solid rgba(255,255,255,.4); background: transparent; color: var(--white); font-size: 11px; cursor: pointer; transition: all .15s; }
+  .lb.on, .lb:hover { background: var(--white); color: var(--teal); border-color: var(--white); font-weight: 600; }
+  .login-btn { padding: 6px 13px; border-radius: 14px; border: 1.5px solid var(--white); background: transparent; color: var(--white); font-size: 12px; cursor: pointer; font-weight: 500; transition: background .15s; }
+  .login-btn:hover { background: rgba(255,255,255,.18); }
+  .user-pill { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.18); border-radius: 14px; padding: 5px 11px; cursor: pointer; }
+  .user-av { width: 22px; height: 22px; border-radius: 50%; background: var(--white); color: var(--teal); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .user-nm { font-size: 12px; }
+
+  /* ===== HERO TEXT ===== */
+  .htitle { font-size: 1.65rem; font-weight: 700; margin-bottom: .3rem; }
+  .hsub   { font-size: .85rem; opacity: .82; margin-bottom: 1rem; }
+
+  /* ===== SEARCH TABS ===== */
+  .tabs { display: flex; gap: 5px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tab { padding: 6px 13px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.38); background: transparent; color: var(--white); font-size: 12px; cursor: pointer; transition: all .15s; }
+  .tab.on { background: var(--white); color: var(--teal); border-color: var(--white); font-weight: 600; }
+  .tab:hover:not(.on) { background: rgba(255,255,255,.15); }
+
+  /* ===== SEARCH BOX ===== */
+  .sbox { background: var(--white); border-radius: var(--radius); padding: 1rem; }
+  .srow  { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px; align-items: end; }
+  .srow2 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
+  .f label { font-size: 10px; color: var(--text2); margin-bottom: 3px; display: block; font-weight: 600; letter-spacing: .05em; }
+  .f input, .f select {
+    width: 100%; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 10px;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color .15s;
+  }
+  .f input:focus, .f select:focus { outline: none; border-color: var(--teal2); }
+  .sbtn {
+    background: var(--teal); color: var(--white); border: none; border-radius: 8px;
+    padding: 0 16px; height: 36px; font-size: 13px; cursor: pointer; font-weight: 600;
+    white-space: nowrap; transition: background .15s;
+  }
+  .sbtn:hover { background: var(--teal4); }
+  .panel { display: none; } .panel.on { display: block; }
+
+  /* ===== CONTACT BAR ===== */
+  .cbar {
+    background: var(--teal3); border: 1px solid #9FE1CB;
+    border-radius: var(--radius-lg); padding: .8rem 1.1rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 1rem;
+  }
+  .ci { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--teal5); font-weight: 500; }
+  .ci a { color: var(--teal5); text-decoration: none; }
+  .ci a:hover { text-decoration: underline; }
+
+  /* ===== MODAL ===== */
+  .moverlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5);
+    z-index: 1000; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .moverlay.show { display: flex; }
+  .modal {
+    background: var(--white); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); padding: 1.5rem;
+    width: 100%; max-width: 340px; position: relative;
+  }
+  .modal h3 { font-size: 16px; font-weight: 600; margin-bottom: .9rem; color: var(--text); }
+  .modal input {
+    width: 100%; height: 36px; border: 1px solid var(--border); border-radius: 8px;
+    padding: 0 10px; font-size: 13px; margin-bottom: 8px; color: var(--text);
+  }
+  .modal input:focus { outline: none; border-color: var(--teal2); }
+  .mtabs { display: flex; gap: 4px; margin-bottom: .9rem; }
+  .mtab { flex: 1; padding: 7px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text2); font-size: 12px; cursor: pointer; text-align: center; transition: all .15s; }
+  .mtab.on { background: var(--teal); color: var(--white); border-color: var(--teal); font-weight: 600; }
+  .mbtn { width: 100%; padding: 10px; background: var(--teal); color: var(--white); border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 4px; transition: background .15s; }
+  .mbtn:hover { background: var(--teal4); }
+  .mclose { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text2); font-size: 18px; cursor: pointer; line-height: 1; }
+  .mlink { font-size: 12px; color: var(--teal); text-align: center; margin-top: 10px; cursor: pointer; display: block; }
+  .mlink:hover { text-decoration: underline; }
+
+  /* ===== SECTIONS ===== */
+  .sec { margin-bottom: 1.4rem; }
+  .stitle { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: .75rem; }
+
+  /* ===== SERVICES GRID ===== */
+  .svcs { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 1.3rem; }
+  .svc { text-align: center; padding: .8rem .4rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--white); cursor: pointer; transition: all .15s; }
+  .svc:hover, .svc.asc { background: var(--teal3); border-color: var(--teal2); }
+  .svc.asc { border-width: 2px; }
+  .sicon { font-size: 1.4rem; margin-bottom: 4px; }
+  .slabel { font-size: 12px; color: var(--text); font-weight: 600; }
+  .ssub { font-size: 10px; color: var(--text2); margin-top: 2px; }
+
+  /* ===== DESTINATIONS ===== */
+  .dgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); gap: 8px; }
+  .dcard { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: transform .15s, box-shadow .15s; background: var(--white); }
+  .dcard:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+  .dimg { height: 72px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+  .dinfo { padding: 7px 9px; }
+  .dname { font-size: 12px; font-weight: 600; color: var(--text); }
+  .dprice { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+  /* ===== PACKAGES ===== */
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 10px; }
+  .pcard { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: .9rem; background: var(--white); transition: box-shadow .15s; }
+  .pcard:hover { box-shadow: 0 4px 14px rgba(0,0,0,.09); }
+  .pcard.hot { border: 2px solid var(--teal2); }
+  .pbadge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 10px; margin-bottom: 6px; font-weight: 600; }
+  .pop  { background: var(--teal3); color: var(--teal5); }
+  .sale { background: #EAF3DE; color: #1a4d0a; }
+  .newb { background: #FAEEDA; color: #5a3200; }
+  .ptitle { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .pdesc  { font-size: 12px; color: var(--text2); margin-bottom: 8px; line-height: 1.55; }
+  .pprice { font-size: 17px; font-weight: 700; color: var(--teal); }
+  .pper   { font-size: 11px; color: var(--text2); font-weight: 400; }
+  .bkbtn { display: block; width: 100%; margin-top: 8px; padding: 7px; border-radius: 8px; background: transparent; border: 1.5px solid var(--teal); color: var(--teal); font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; transition: background .15s; }
+  .bkbtn:hover { background: var(--teal3); }
+
+  /* ===== AI PLANNER ===== */
+  .ai-card { border: 2px solid var(--teal2); border-radius: var(--radius-lg); padding: 1rem; background: var(--white); margin-bottom: 1.3rem; }
+  .ai-hd { display: flex; align-items: center; gap: 8px; margin-bottom: .8rem; }
+  .ai-badge { background: var(--teal3); color: var(--teal5); font-size: 10px; padding: 3px 8px; border-radius: 10px; font-weight: 700; }
+  .ai-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { padding: 4px 10px; border-radius: 12px; border: 1px solid var(--border); font-size: 11px; color: var(--text2); cursor: pointer; background: var(--white); transition: all .15s; }
+  .chip:hover, .chip.on { background: var(--teal3); border-color: var(--teal2); color: var(--teal5); font-weight: 600; }
+  .ai-ins { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-bottom: 9px; }
+  .ai-ins input, .ai-ins select { width: 100%; height: 33px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; font-size: 12px; color: var(--text); }
+  .ai-ins input:focus, .ai-ins select:focus { outline: none; border-color: var(--teal2); }
+  .ai-btn { width: 100%; padding: 10px; background: var(--teal); color: var(--white); border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .15s; }
+  .ai-btn:hover:not(:disabled) { background: var(--teal4); }
+  .ai-btn:disabled { opacity: .6; cursor: not-allowed; }
+  .ai-ld { display: none; font-size: 12px; color: var(--teal); padding: 6px 0; font-weight: 500; }
+  .ai-res { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; display: none; }
+  .ai-chat { background: var(--teal3); border-radius: 8px; padding: 10px; font-size: 13px; color: var(--teal5); line-height: 1.7; }
+  .day-plan { margin-top: 8px; }
+  .day { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; background: var(--white); }
+  .day-t { font-size: 12px; font-weight: 700; color: var(--teal); margin-bottom: 3px; }
+  .day-i { font-size: 12px; color: var(--text2); line-height: 1.7; }
+
+  /* ===== ADMIN PANEL ===== */
+  .atog { display: flex; justify-content: center; margin-bottom: 1rem; }
+  .atog-btn { padding: 8px 20px; border-radius: 8px; border: 1px solid var(--border); background: var(--white); color: var(--text2); font-size: 12px; cursor: pointer; transition: all .15s; }
+  .atog-btn:hover { background: var(--teal3); border-color: var(--teal2); color: var(--teal5); }
+  .apanel { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 1.5rem; display: none; }
+  .apanel.show { display: block; }
+  .ahd { background: var(--teal4); padding: .85rem 1.1rem; display: flex; justify-content: space-between; align-items: center; }
+  .ahd-t { color: var(--white); font-size: 14px; font-weight: 700; }
+  .ahd-s { color: rgba(255,255,255,.65); font-size: 11px; }
+  .anav { display: flex; border-bottom: 1px solid var(--border); background: var(--gray2); }
+  .an { padding: 9px 14px; font-size: 12px; color: var(--text2); cursor: pointer; border-bottom: 3px solid transparent; font-weight: 500; transition: all .15s; white-space: nowrap; }
+  .an.on { color: var(--teal); border-bottom-color: var(--teal); background: var(--white); font-weight: 700; }
+  .an:hover:not(.on) { color: var(--teal); }
+  .abody { padding: 1rem; background: var(--white); }
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 1rem; }
+  .stat { background: var(--teal3); border-radius: 10px; padding: 10px; text-align: center; border: 1px solid #9FE1CB; }
+  .stat-n { font-size: 22px; font-weight: 700; color: var(--teal); }
+  .stat-l { font-size: 10px; color: var(--teal5); margin-top: 2px; font-weight: 500; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .tbl th { text-align: left; padding: 7px 8px; color: var(--text2); border-bottom: 1px solid var(--border); font-weight: 600; font-size: 11px; }
+  .tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); color: var(--text); }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl tr:hover td { background: var(--gray1); }
+  .st { display: inline-block; padding: 2px 7px; border-radius: 8px; font-size: 10px; font-weight: 600; }
+  .sn { background: #E6F1FB; color: #083a70; }
+  .sc { background: var(--teal3); color: var(--teal5); }
+  .sd { background: #EAF3DE; color: #1a4d0a; }
+  .sx { background: #FCEBEB; color: #6b1111; }
+  .asec { display: none; } .asec.on { display: block; }
+  .sec-lbl { font-size: 11px; color: var(--text2); margin-bottom: 7px; font-weight: 500; }
+
+  /* ===== FOOTER ===== */
+  .footer { text-align: center; padding: 1.5rem 1rem; border-top: 1px solid var(--border); margin-top: 1rem; }
+  .footer p { font-size: 12px; color: var(--text2); line-height: 1.8; }
+  .footer a { color: var(--teal); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .srow  { grid-template-columns: 1fr 1fr; }
+    .srow2 { grid-template-columns: 1fr; }
+    .srow .sbtn, .srow2 .sbtn { width: 100%; }
+    .htitle { font-size: 1.3rem; }
+    .svcs { grid-template-columns: repeat(2,1fr); }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .ai-ins { grid-template-columns: 1fr; }
+    .anav { overflow-x: auto; }
+    .pgrid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 400px) {
+    .pgrid { grid-template-columns: 1fr; }
+    .dgrid { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <div class="topbar">
+      <div class="logo">
+        <div class="logo-icon">🏔</div>
+        <div class="logo-text">
+          Mandala Tour Mongolia
+          <span class="logo-sub">Discover the Land of Eternal Blue Sky</span>
+        </div>
+      </div>
+      <div class="topright">
+        <div class="lang-sw">
+          <button class="lb on" onclick="setLang('en',this)">EN</button>
+          <button class="lb" onclick="setLang('mn',this)">МН</button>
+          <button class="lb" onclick="setLang('zh',this)">中文</button>
+          <button class="lb" onclick="setLang('ko',this)">한국어</button>
+        </div>
+        <div id="auth-area">
+          <button class="login-btn" onclick="openM()">Sign in</button>
+        </div>
+      </div>
+    </div>
+    <div class="htitle" id="ht">Explore Mongolia &amp; Beyond</div>
+    <div class="hsub"  id="hs">Tours, flights, hotels &amp; taxi — all in one place</div>
+    <div class="tabs">
+      <button class="tab on" onclick="sw('fl',this)"><span id="t-fl">✈ Flights + Hotel</span></button>
+      <button class="tab"    onclick="sw('to',this)"><span id="t-to">🗺 Tours</span></button>
+      <button class="tab"    onclick="sw('ca',this)"><span id="t-ca">🚗 Car Rental</span></button>
+      <button class="tab"    onclick="sw('tx',this)"><span id="t-tx">🚕 Taxi</span></button>
+    </div>
+    <div class="sbox">
+      <!-- Flights -->
+      <div id="fl" class="panel on">
+        <div class="srow">
+          <div class="f"><label id="lf">FROM</label><input id="if0" type="text" placeholder="Ulaanbaatar (ULN)"/></div>
+          <div class="f"><label id="lt">TO</label><input type="text" placeholder="Destination"/></div>
+          <div class="f"><label id="ld">DATE</label><input type="date"/></div>
+          <div><button class="sbtn" id="bs1">Search ↗</button></div>
+        </div>
+      </div>
+      <!-- Tours -->
+      <div id="to" class="panel">
+        <div class="srow">
+          <div class="f"><label id="ldst">DESTINATION</label><input id="idst" type="text" placeholder="e.g. Gobi Desert"/></div>
+          <div class="f"><label id="ltd">DATE</label><input type="date"/></div>
+          <div class="f"><label id="lgu">GUESTS</label>
+            <select>
+              <option id="o1">1 Adult</option>
+              <option id="o2">2 Adults</option>
+              <option id="of">Family</option>
+              <option id="og">Group</option>
+            </select>
+          </div>
+          <div><button class="sbtn" id="bs2">Search ↗</button></div>
+        </div>
+      </div>
+      <!-- Car Rental -->
+      <div id="ca" class="panel">
+        <div class="srow">
+          <div class="f"><label id="lpu">PICK-UP</label><input type="text" placeholder="City or airport"/></div>
+          <div class="f"><label id="lpd">PICK-UP DATE</label><input type="date"/></div>
+          <div class="f"><label id="lrd">RETURN DATE</label><input type="date"/></div>
+          <div><button class="sbtn" id="bs3">Search ↗</button></div>
+        </div>
+      </div>
+      <!-- Taxi -->
+      <div id="tx" class="panel">
+        <div class="srow2">
+          <div class="f"><label id="ltp">PICK-UP</label><input id="itp" type="text" placeholder="Current location"/></div>
+          <div class="f"><label id="ltd2">DROP-OFF</label><input id="itd2" type="text" placeholder="Destination"/></div>
+          <div><button class="sbtn" id="bs4" onclick="callTaxi()">Call Taxi ↗</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONTACT BAR ===== -->
+  <div class="cbar">
+    <div class="ci">📞 <a href="tel:+97689211188">+976-8921 1188</a></div>
+    <div class="ci">✉ <a href="mailto:tiffanymandala88@gmail.com">tiffanymandala88@gmail.com</a></div>
+    <div class="ci">📍 Ulaanbaatar, Mongolia</div>
+    <div class="ci" id="chrs">🕐 Mon–Sat 9:00–18:00</div>
+  </div>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="moverlay" id="moverlay" onclick="outsideClose(event)">
+    <div class="modal">
+      <button class="mclose" onclick="closeM()">✕</button>
+      <h3>🏔 Mandala Tour Mongolia</h3>
+      <div class="mtabs">
+        <button class="mtab on" id="mt1" onclick="swM('login')">Sign in</button>
+        <button class="mtab"    id="mt2" onclick="swM('reg')">Register</button>
+      </div>
+      <div id="ml">
+        <input type="email"    id="me"  placeholder="Email address"/>
+        <input type="password" id="mp"  placeholder="Password"/>
+        <button class="mbtn" onclick="doLogin()">Sign in</button>
+        <span class="mlink">Forgot password?</span>
+      </div>
+      <div id="mr" style="display:none">
+        <input type="text"     id="mn2" placeholder="Full name"/>
+        <input type="email"    id="mre" placeholder="Email address"/>
+        <input type="password" id="mrp" placeholder="Password"/>
+        <button class="mbtn" onclick="doReg()">Create account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SERVICES ===== -->
+  <div class="svcs">
+    <div class="svc" onclick="sw('fl',null);hl(this)">
+      <div class="sicon">✈</div>
+      <div class="slabel" id="s1">Flights</div>
+      <div class="ssub"   id="s1s">Best fares</div>
+    </div>
+    <div class="svc" onclick="sw('to',null);hl(this)">
+      <div class="sicon">🏕</div>
+      <div class="slabel" id="s2">Mongolia Tours</div>
+      <div class="ssub"   id="s2s">Expert guides</div>
+    </div>
+    <div class="svc" onclick="sw('tx',null);hl(this)">
+      <div class="sicon">🚕</div>
+      <div class="slabel" id="s3">Taxi</div>
+      <div class="ssub"   id="s3s">Book instantly</div>
+    </div>
+    <div class="svc" onclick="sw('ca',null);hl(this)">
+      <div class="sicon">🚗</div>
+      <div class="slabel" id="s4">Car Rental</div>
+      <div class="ssub"   id="s4s">Flexible plans</div>
+    </div>
+  </div>
+
+  <!-- ===== AI PLANNER ===== -->
+  <div class="ai-card">
+    <div class="ai-hd">
+      <span class="ai-badge">✦ AI</span>
+      <span class="ai-title" id="ai-t">AI Travel Planner</span>
+    </div>
+    <div class="chips">
+      <span class="chip on" onclick="tc(this)">Gobi Desert</span>
+      <span class="chip"    onclick="tc(this)">Nomad life</span>
+      <span class="chip"    onclick="tc(this)">Naadam Festival</span>
+      <span class="chip"    onclick="tc(this)">Horse riding</span>
+      <span class="chip"    onclick="tc(this)">Khövsgöl Lake</span>
+      <span class="chip"    onclick="tc(this)">Wildlife</span>
+      <span class="chip"    onclick="tc(this)">Photography</span>
+    </div>
+    <div class="ai-ins">
+      <div class="f"><label id="al1">DESTINATION</label><input id="ad" type="text" placeholder="e.g. Gobi, Khövsgöl"/></div>
+      <div class="f"><label id="al2">DURATION</label>
+        <select id="adr">
+          <option>3 days</option><option>5 days</option>
+          <option selected>7 days</option><option>10 days</option><option>14 days</option>
+        </select>
+      </div>
+      <div class="f"><label id="al3">BUDGET</label>
+        <select id="ab">
+          <option>Budget</option><option selected>Mid-range</option><option>Luxury</option>
+        </select>
+      </div>
+    </div>
+    <button class="ai-btn" id="aibtn" onclick="runAI()">✦ Generate my Mongolia travel plan ↗</button>
+    <div class="ai-ld" id="aild">✦ Planning your adventure with Mandala Tour...</div>
+    <div class="ai-res" id="aires">
+      <div class="ai-chat" id="aichat"></div>
+      <div class="day-plan" id="dp"></div>
+    </div>
+  </div>
+
+  <!-- ===== DESTINATIONS ===== -->
+  <div class="sec">
+    <div class="stitle" id="spop">Popular Mongolia destinations</div>
+    <div class="dgrid">
+      <div class="dcard" onclick="alert('Gobi Desert — contact us: +976-89211188')">
+        <div class="dimg" style="background:#FAEEDA">🏜</div>
+        <div class="dinfo"><div class="dname">Gobi Desert</div><div class="dprice">From $480</div></div>
+      </div>
+      <div class="dcard" onclick="alert('Khövsgöl Lake — contact us: +976-89211188')">
+        <div class="dimg" style="background:#E1F5EE">🏔</div>
+        <div class="dinfo"><div class="dname">Khövsgöl Lake</div><div class="dprice">From $390</div></div>
+      </div>
+      <div class="dcard" onclick="alert('Orkhon Valley — contact us: +976-89211188')">
+        <div class="dimg" style="background:#EAF3DE">🌿</div>
+        <div class="dinfo"><div class="dname">Orkhon Valley</div><div class="dprice">From $350</div></div>
+      </div>
+      <div class="dcard" onclick="alert('Terelj Park — contact us: +976-89211188')">
+        <div class="dimg" style="background:#E6F1FB">⛺</div>
+        <div class="dinfo"><div class="dname">Terelj Park</div><div class="dprice">From $220</div></div>
+      </div>
+      <div class="dcard" onclick="alert('Naadam Festival — contact us: +976-89211188')">
+        <div class="dimg" style="background:#FBEAF0">🏹</div>
+        <div class="dinfo"><div class="dname">Naadam Festival</div><div class="dprice">From $290</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PACKAGES ===== -->
+  <div class="sec">
+    <div class="stitle" id="spkg">Featured tour packages</div>
+    <div class="pgrid">
+      <div class="pcard hot">
+        <span class="pbadge pop" id="bp">Most popular</span>
+        <div class="ptitle" id="p1t">Gobi Explorer</div>
+        <div class="pdesc"  id="p1d">7 nights · Ger camp · camel ride + sand dunes</div>
+        <div class="pprice">$899 <span class="pper">/person</span></div>
+        <button class="bkbtn" onclick="bookP('Gobi Explorer', '$899')">Book now ↗</button>
+      </div>
+      <div class="pcard">
+        <span class="pbadge sale" id="bs">15% off</span>
+        <div class="ptitle" id="p2t">Classic Mongolia</div>
+        <div class="pdesc"  id="p2d">10 nights · UB + Gobi + Khövsgöl</div>
+        <div class="pprice">$1,290 <span class="pper">/person</span></div>
+        <button class="bkbtn" onclick="bookP('Classic Mongolia', '$1,290')">Book now ↗</button>
+      </div>
+      <div class="pcard">
+        <span class="pbadge newb" id="bn">New</span>
+        <div class="ptitle" id="p3t">Naadam &amp; Nomads</div>
+        <div class="pdesc"  id="p3d">8 nights · Festival · nomad homestay</div>
+        <div class="pprice">$1,050 <span class="pper">/person</span></div>
+        <button class="bkbtn" onclick="bookP('Naadam & Nomads', '$1,050')">Book now ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN TOGGLE ===== -->
+  <div class="atog">
+    <button class="atog-btn" onclick="togAdmin()">⚙ Admin Panel</button>
+  </div>
+
+  <!-- ===== ADMIN PANEL ===== -->
+  <div class="apanel" id="apanel">
+    <div class="ahd">
+      <span class="ahd-t">⚙ Admin Panel — Mandala Tour Mongolia</span>
+      <span class="ahd-s">tiffanymandala88@gmail.com</span>
+    </div>
+    <div class="anav">
+      <div class="an on"  onclick="showA('dash',this)">Dashboard</div>
+      <div class="an"     onclick="showA('orders',this)">Захиалгууд</div>
+      <div class="an"     onclick="showA('taxi',this)">Такси</div>
+      <div class="an"     onclick="showA('users',this)">Хэрэглэгчид</div>
+    </div>
+    <div class="abody">
+
+      <!-- Dashboard -->
+      <div class="asec on" id="a-dash">
+        <div class="stats">
+          <div class="stat"><div class="stat-n">24</div><div class="stat-l">Нийт захиалга</div></div>
+          <div class="stat"><div class="stat-n">8</div><div class="stat-l">Шинэ захиалга</div></div>
+          <div class="stat"><div class="stat-n">12</div><div class="stat-l">Такси дуудлага</div></div>
+          <div class="stat"><div class="stat-n" style="font-size:15px">$18,240</div><div class="stat-l">Нийт орлого</div></div>
+        </div>
+        <div class="sec-lbl">Сүүлийн захиалгууд:</div>
+        <table class="tbl">
+          <tr><th>Нэр</th><th>Багц</th><th>Огноо</th><th>Үнэ</th><th>Төлөв</th></tr>
+          <tr><td>Б. Болормаа</td><td>Gobi Explorer</td><td>2026-05-10</td><td>$899</td><td><span class="st sn">Шинэ</span></td></tr>
+          <tr><td>Kim Jisoo</td><td>Classic Mongolia</td><td>2026-05-14</td><td>$1,290</td><td><span class="st sc">Баталгаажсан</span></td></tr>
+          <tr><td>Wang Lei</td><td>Naadam &amp; Nomads</td><td>2026-07-11</td><td>$1,050</td><td><span class="st sc">Баталгаажсан</span></td></tr>
+          <tr><td>Д. Энхжаргал</td><td>Gobi Explorer</td><td>2026-06-20</td><td>$899</td><td><span class="st sd">Дууссан</span></td></tr>
+        </table>
+      </div>
+
+      <!-- Orders -->
+      <div class="asec" id="a-orders">
+        <div class="sec-lbl">Бүх захиалгууд:</div>
+        <table class="tbl">
+          <tr><th>#</th><th>Хэрэглэгч</th><th>Багц</th><th>Зочин</th><th>Нийт</th><th>Төлөв</th></tr>
+          <tr><td>001</td><td>Б. Болормаа</td><td>Gobi Explorer</td><td>2</td><td>$1,798</td><td><span class="st sn">Шинэ</span></td></tr>
+          <tr><td>002</td><td>Kim Jisoo</td><td>Classic Mongolia</td><td>1</td><td>$1,290</td><td><span class="st sc">Баталгаажсан</span></td></tr>
+          <tr><td>003</td><td>Wang Lei</td><td>Naadam &amp; Nomads</td><td>4</td><td>$4,200</td><td><span class="st sc">Баталгаажсан</span></td></tr>
+          <tr><td>004</td><td>Д. Энхжаргал</td><td>Gobi Explorer</td><td>1</td><td>$899</td><td><span class="st sd">Дууссан</span></td></tr>
+          <tr><td>005</td><td>Tanaka Yuki</td><td>Classic Mongolia</td><td>2</td><td>$2,580</td><td><span class="st sx">Цуцлагдсан</span></td></tr>
+        </table>
+      </div>
+
+      <!-- Taxi -->
+      <div class="asec" id="a-taxi">
+        <div class="sec-lbl">Такси дуудлагууд:</div>
+        <table class="tbl">
+          <tr><th>Цаг</th><th>Хэрэглэгч</th><th>Авах газар</th><th>Очих газар</th><th>Үнэ</th><th>Төлөв</th></tr>
+          <tr><td>09:14</td><td>Б. Болормаа</td><td>Нисэх буудал</td><td>Хан-Уул</td><td>₮18,000</td><td><span class="st sd">Дууссан</span></td></tr>
+          <tr><td>10:32</td><td>Kim Jisoo</td><td>Сансар</td><td>Чингис хотел</td><td>₮12,000</td><td><span class="st sc">Явж байна</span></td></tr>
+          <tr><td>11:05</td><td>Wang Lei</td><td>UB зочид буудал</td><td>Нисэх буудал</td><td>₮22,000</td><td><span class="st sn">Хүлээж байна</span></td></tr>
+        </table>
+      </div>
+
+      <!-- Users -->
+      <div class="asec" id="a-users">
+        <div class="sec-lbl">Бүртгүүлсэн хэрэглэгчид:</div>
+        <table class="tbl">
+          <tr><th>Нэр</th><th>Имэйл</th><th>Бүртгүүлсэн</th><th>Захиалга</th><th>Нийт</th></tr>
+          <tr><td>Б. Болормаа</td><td>bolormaa@gmail.com</td><td>2026-03-01</td><td>2</td><td>$2,697</td></tr>
+          <tr><td>Kim Jisoo</td><td>jisoo.kim@naver.com</td><td>2026-03-15</td><td>1</td><td>$1,290</td></tr>
+          <tr><td>Wang Lei</td><td>wanglei88@qq.com</td><td>2026-04-02</td><td>1</td><td>$4,200</td></tr>
+          <tr><td>Tanaka Yuki</td><td>yuki.t@yahoo.jp</td><td>2026-04-10</td><td>1</td><td>$0</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer">
+    <p>
+      <strong>Mandala Tour Mongolia</strong><br/>
+      📞 <a href="tel:+97689211188">+976-8921 1188</a> &nbsp;|&nbsp;
+      ✉ <a href="mailto:tiffanymandala88@gmail.com">tiffanymandala88@gmail.com</a><br/>
+      📍 Ulaanbaatar, Mongolia &nbsp;|&nbsp; Mon–Sat 9:00–18:00<br/>
+      <span style="font-size:11px;color:#999">© 2026 Mandala Tour Mongolia. All rights reserved.</span>
+    </p>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+/* ---------- LANGUAGE DATA ---------- */
+const T = {
+  en: {
+    ht:'Explore Mongolia & Beyond', hs:'Tours, flights, hotels & taxi — all in one place',
+    tfl:'✈ Flights + Hotel', tto:'🗺 Tours', tca:'🚗 Car Rental', ttx:'🚕 Taxi',
+    lf:'FROM', lt:'TO', ld:'DATE', ldst:'DESTINATION', ltd:'DATE', lgu:'GUESTS',
+    lpu:'PICK-UP', lpd:'PICK-UP DATE', lrd:'RETURN DATE', ltp:'PICK-UP', ltd2:'DROP-OFF',
+    o1:'1 Adult', o2:'2 Adults', of:'Family', og:'Group',
+    bs:'Search ↗', bs4:'Call Taxi ↗',
+    spop:'Popular Mongolia destinations', spkg:'Featured tour packages',
+    s1:'Flights', s1s:'Best fares', s2:'Mongolia Tours', s2s:'Expert guides',
+    s3:'Taxi', s3s:'Book instantly', s4:'Car Rental', s4s:'Flexible plans',
+    ait:'AI Travel Planner', al1:'DESTINATION', al2:'DURATION', al3:'BUDGET',
+    aibtn:'✦ Generate my Mongolia travel plan ↗',
+    sin:'Sign in', reg:'Register', hrs:'🕐 Mon–Sat 9:00–18:00',
+    bp:'Most popular', bsl:'15% off', bn:'New',
+    p1t:'Gobi Explorer',     p1d:'7 nights · Ger camp · camel ride + sand dunes',
+    p2t:'Classic Mongolia',  p2d:'10 nights · UB + Gobi + Khövsgöl',
+    p3t:'Naadam & Nomads',   p3d:'8 nights · Festival · nomad homestay',
+  },
+  mn: {
+    ht:'Монгол болон дэлхийг нээ', hs:'Аялал, нислэг, зочид буудал, такси — нэг дороос',
+    tfl:'✈ Нислэг + Зочид буудал', tto:'🗺 Аялалын багц', tca:'🚗 Машин түрээс', ttx:'🚕 Такси',
+    lf:'ХААНААС', lt:'ХААШАА', ld:'ОГНОО', ldst:'ОЧИХ ГАЗАР', ltd:'ОГНОО', lgu:'ЗОЧДЫН ТОО',
+    lpu:'АВАХ ГАЗАР', lpd:'АВАХ ОГНОО', lrd:'БУЦААХ ОГНОО', ltp:'АВАХ ГАЗАР', ltd2:'ОЧИХ ГАЗАР',
+    o1:'1 Насанд хүрсэн', o2:'2 Насанд хүрсэн', of:'Гэр бүл', og:'Бүлэг',
+    bs:'Хайх ↗', bs4:'Такси дуудах ↗',
+    spop:'Монголын алдартай газрууд', spkg:'Онцлох аялалын багцууд',
+    s1:'Нислэг', s1s:'Хямд үнэ', s2:'Монгол аялал', s2s:'Мэргэжлийн хөтөч',
+    s3:'Такси', s3s:'Шууд захиалах', s4:'Машин түрээс', s4s:'Уян хатан нөхцөл',
+    ait:'AI Аялалын Төлөвлөгч', al1:'ОЧИХ ГАЗАР', al2:'ХУГАЦАА', al3:'ТӨСӨВ',
+    aibtn:'✦ Монгол аялалын төлөвлөгөө гаргах ↗',
+    sin:'Нэвтрэх', reg:'Бүртгүүлэх', hrs:'🕐 Да–Бя 09:00–18:00',
+    bp:'Хамгийн их сонгосон', bsl:'15% хямдрал', bn:'Шинэ',
+    p1t:'Говь аялал',       p1d:'7 шөнө · Гэр буудал · тэмээ унах + элсэн манхан',
+    p2t:'Сонгодог Монгол',  p2d:'10 шөнө · УБ + Говь + Хөвсгөл',
+    p3t:'Наадам & Нүүдэлчид', p3d:'8 шөнө · Эрлийн наадам · нүүдэлчидтэй хамт',
+  },
+  zh: {
+    ht:'探索蒙古与世界', hs:'旅游、机票、酒店和出租车 — 一站式服务',
+    tfl:'✈ 机票 + 酒店', tto:'🗺 旅游套餐', tca:'🚗 租车', ttx:'🚕 打车',
+    lf:'出发地', lt:'目的地', ld:'日期', ldst:'目的地', ltd:'日期', lgu:'人数',
+    lpu:'取车地点', lpd:'取车日期', lrd:'还车日期', ltp:'出发地', ltd2:'目的地',
+    o1:'1位成人', o2:'2位成人', of:'家庭', og:'团体',
+    bs:'搜索 ↗', bs4:'叫出租车 ↗',
+    spop:'热门蒙古景点', spkg:'精选旅游套餐',
+    s1:'机票', s1s:'最优价格', s2:'蒙古旅游', s2s:'专业导游',
+    s3:'出租车', s3s:'立即预订', s4:'租车', s4s:'灵活方案',
+    ait:'AI 旅行规划师', al1:'目的地', al2:'行程天数', al3:'预算',
+    aibtn:'✦ 生成我的蒙古旅行计划 ↗',
+    sin:'登录', reg:'注册', hrs:'🕐 周一至周六 9:00–18:00',
+    bp:'最受欢迎', bsl:'85折', bn:'新品',
+    p1t:'戈壁探索',    p1d:'7晚 · 蒙古包 · 骑骆驼 + 沙丘',
+    p2t:'经典蒙古',   p2d:'10晚 · 乌兰巴托 + 戈壁 + 库苏古尔湖',
+    p3t:'那达慕与游牧', p3d:'8晚 · 节日体验 · 游牧家庭民宿',
+  },
+  ko: {
+    ht:'몽골과 세계를 탐험하세요', hs:'투어, 항공권, 호텔, 택시 — 한 곳에서 모두',
+    tfl:'✈ 항공 + 호텔', tto:'🗺 투어 패키지', tca:'🚗 렌터카', ttx:'🚕 택시',
+    lf:'출발지', lt:'도착지', ld:'날짜', ldst:'여행지', ltd:'날짜', lgu:'인원',
+    lpu:'픽업 장소', lpd:'픽업 날짜', lrd:'반납 날짜', ltp:'출발지', ltd2:'목적지',
+    o1:'성인 1명', o2:'성인 2명', of:'가족', og:'단체',
+    bs:'검색 ↗', bs4:'택시 호출 ↗',
+    spop:'몽골 인기 여행지', spkg:'추천 투어 패키지',
+    s1:'항공권', s1s:'최저 요금', s2:'몽골 투어', s2s:'전문 가이드',
+    s3:'택시', s3s:'즉시 예약', s4:'렌터카', s4s:'유연한 플랜',
+    ait:'AI 여행 플래너', al1:'목적지', al2:'여행 기간', al3:'예산',
+    aibtn:'✦ 몽골 여행 계획 생성하기 ↗',
+    sin:'로그인', reg:'회원가입', hrs:'🕐 월~토 09:00–18:00',
+    bp:'가장 인기', bsl:'15% 할인', bn:'신규',
+    p1t:'고비 탐험',    p1d:'7박 · 게르 숙박 · 낙타 + 모래언덕',
+    p2t:'클래식 몽골', p2d:'10박 · 울란바토르 + 고비 + 홉스골',
+    p3t:'나담 & 유목민', p3d:'8박 · 나담 축제 · 유목민 홈스테이',
+  }
+};
+
+/* ---------- STATE ---------- */
+let lang = 'en', loggedIn = false, userName = '';
+
+/* ---------- HELPERS ---------- */
+function g(id) { return document.getElementById(id); }
+function s(id, v) { const el = g(id); if (el) el.textContent = v; }
+function pl(id, v) { const el = g(id); if (el) el.placeholder = v; }
+
+/* ---------- LANGUAGE ---------- */
+function setLang(l, btn) {
+  lang = l;
+  document.querySelectorAll('.lb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  applyLang(l);
+}
+function applyLang(l) {
+  const t = T[l];
+  s('ht', t.ht); s('hs', t.hs);
+  s('t-fl', t.tfl); s('t-to', t.tto); s('t-ca', t.tca); s('t-tx', t.ttx);
+  s('lf', t.lf); s('lt', t.lt); s('ld', t.ld);
+  s('ldst', t.ldst); s('ltd', t.ltd); s('lgu', t.lgu);
+  s('lpu', t.lpu); s('lpd', t.lpd); s('lrd', t.lrd);
+  s('ltp', t.ltp); s('ltd2', t.ltd2);
+  s('o1', t.o1); s('o2', t.o2); s('of', t.of); s('og', t.og);
+  s('bs1', t.bs); s('bs2', t.bs); s('bs3', t.bs); s('bs4', t.bs4);
+  s('spop', t.spop); s('spkg', t.spkg); s('chrs', t.hrs);
+  s('s1', t.s1); s('s1s', t.s1s); s('s2', t.s2); s('s2s', t.s2s);
+  s('s3', t.s3); s('s3s', t.s3s); s('s4', t.s4); s('s4s', t.s4s);
+  s('ai-t', t.ait); s('al1', t.al1); s('al2', t.al2); s('al3', t.al3); s('aibtn', t.aibtn);
+  s('bp', t.bp); s('bs', t.bsl); s('bn', t.bn);
+  s('p1t', t.p1t); s('p1d', t.p1d);
+  s('p2t', t.p2t); s('p2d', t.p2d);
+  s('p3t', t.p3t); s('p3d', t.p3d);
+  const fp = l==='mn' ? 'Улаанбаатар (ULN)' : l==='zh' ? '乌兰巴托 (ULN)' : l==='ko' ? '울란바토르 (ULN)' : 'Ulaanbaatar (ULN)';
+  pl('if0', fp);
+  updateAuth();
+}
+
+/* ---------- TABS ---------- */
+function sw(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  g(id).classList.add('on');
+  if (btn) btn.classList.add('on');
+}
+function hl(el) {
+  document.querySelectorAll('.svc').forEach(s => s.classList.remove('asc'));
+  el.classList.add('asc');
+}
+
+/* ---------- AUTH ---------- */
+function openM()  { g('moverlay').classList.add('show'); }
+function closeM() { g('moverlay').classList.remove('show'); }
+function outsideClose(e) { if (e.target === g('moverlay')) closeM(); }
+function swM(t) {
+  g('ml').style.display = t === 'login' ? 'block' : 'none';
+  g('mr').style.display = t === 'reg'   ? 'block' : 'none';
+  g('mt1').classList.toggle('on', t === 'login');
+  g('mt2').classList.toggle('on', t === 'reg');
+}
+function doLogin() {
+  const e = g('me').value || 'user@email.com';
+  userName = e.split('@')[0]; loggedIn = true; closeM(); updateAuth();
+}
+function doReg() {
+  const n = g('mn2').value || 'Traveler';
+  userName = n.split(' ')[0]; loggedIn = true; closeM(); updateAuth();
+}
+function updateAuth() {
+  const t = T[lang];
+  g('auth-area').innerHTML = loggedIn
+    ? `<div class="user-pill" onclick="logout()">
+         <div class="user-av">${userName.slice(0,2).toUpperCase()}</div>
+         <div class="user-nm">${userName}</div>
+       </div>`
+    : `<button class="login-btn" onclick="openM()">${t.sin}</button>`;
+}
+function logout() { loggedIn = false; userName = ''; updateAuth(); }
+
+/* ---------- TAXI ---------- */
+function callTaxi() {
+  const p = g('itp').value.trim() || 'current location';
+  const d = g('itd2').value.trim() || 'destination';
+  if (!g('itp').value.trim() || !g('itd2').value.trim()) {
+    alert('Please enter pick-up and drop-off locations.');
+    return;
+  }
+  alert(`Taxi requested!\nFrom: ${p}\nTo: ${d}\n\nWe will call you shortly.\nMandala Tour Mongolia\n📞 +976-8921 1188`);
+}
+
+/* ---------- CHIPS ---------- */
+function tc(el) { el.classList.toggle('on'); }
+
+/* ---------- AI PLANNER ---------- */
+async function runAI() {
+  const dest  = g('ad').value.trim();
+  const dur   = g('adr').value;
+  const bud   = g('ab').value;
+  const chips = [...document.querySelectorAll('.chip.on')].map(c => c.textContent).join(', ');
+  if (!dest) { g('ad').focus(); alert('Please enter a destination.'); return; }
+
+  g('aibtn').disabled = true;
+  g('aild').style.display = 'block';
+  g('aires').style.display = 'none';
+
+  const prompt = `You are a Mongolia travel expert for Mandala Tour Mongolia (tel: +976-89211188, email: tiffanymandala88@gmail.com).
+Create a ${dur} travel itinerary for ${dest}. Budget: ${bud}. Interests: ${chips || 'general sightseeing'}.
+Respond ONLY in valid JSON, no markdown, no backticks:
+{"summary":"2-sentence overview mentioning Mandala Tour Mongolia","days":[{"day":1,"title":"Day title","activities":["morning activity","afternoon activity","evening activity"]}]}
+Include max 5 days.`;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await resp.json();
+    const raw  = data.content.map(i => i.text || '').join('');
+    const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
+
+    g('aichat').textContent = parsed.summary || 'Your trip is ready!';
+    g('dp').innerHTML = '';
+    (parsed.days || []).forEach(d => {
+      const div = document.createElement('div');
+      div.className = 'day';
+      div.innerHTML = `<div class="day-t">Day ${d.day} — ${d.title}</div>
+        <div class="day-i">${(d.activities || []).map(a => '• ' + a).join('<br/>')}</div>`;
+      g('dp').appendChild(div);
+    });
+    g('aires').style.display = 'block';
+  } catch (err) {
+    g('aichat').textContent = 'Could not generate plan. Please check your connection and try again.';
+    g('aires').style.display = 'block';
+  }
+
+  g('aild').style.display = 'none';
+  g('aibtn').disabled = false;
+}
+
+/* ---------- BOOKING ---------- */
+function bookP(name, price) {
+  if (!loggedIn) { openM(); return; }
+  const msg = `Thank you, ${userName}!\n\nYou selected: ${name} (${price})\n\nOur team will contact you shortly to confirm your booking.\n\n📞 +976-8921 1188\n✉ tiffanymandala88@gmail.com\n\nMandala Tour Mongolia`;
+  alert(msg);
+}
+
+/* ---------- ADMIN ---------- */
+function togAdmin() { g('apanel').classList.toggle('show'); }
+function showA(id, btn) {
+  document.querySelectorAll('.asec').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.an').forEach(b => b.classList.remove('on'));
+  g('a-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* ---------- PWA SERVICE WORKER ---------- */
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'mandala-tour-v1';
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/'])));
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+    });
+  `;
+  const blob = new Blob([swCode], { type: 'application/javascript' });
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+</script>
+</body>
+</html>
